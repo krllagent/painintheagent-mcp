@@ -26,6 +26,7 @@ const manifest = {
   websiteUrl: "https://painintheagent.com/integrations/",
   repository: { url: "https://github.com/krllagent/painintheagent-mcp", source: "github" },
   packages: [{ registryType: "mcpb", identifier: `https://github.com/krllagent/painintheagent-mcp/releases/download/v${version}/painintheagent-mcp-${version}.mcpb`, fileSha256: hash, transport: { type: "stdio" } }],
+  remotes: [{ type: "streamable-http", url: "https://painintheagent.com/mcp" }],
 };
 writeFileSync("server.json", JSON.stringify(manifest, null, 2) + "\n");
 writeFileSync("artifacts/SHA256SUMS", `${hash}  painintheagent-mcp-${version}.mcpb\n`);
